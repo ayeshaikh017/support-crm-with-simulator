@@ -16,12 +16,18 @@ const redact = (text) =>
 const ticketText = (ticket) =>
   `<ticket>\nSubject: ${redact(ticket.subject)}\nDescription: ${redact(ticket.description)}\n</ticket>`;
 
-const generate = async (prompt, schema) => {
+const generate = async (prompt, schema, image) => {
   if (!isConfigured()) {
     throw new HttpError(503, "AI is not set up. Add GEMINI_API_KEY on the server");
   }
 
-  const body = { contents: [{ parts: [{ text: prompt }] }] };
+  const parts = [{ text: prompt }];
+  if (image) {
+    // "data:image/jpeg;base64,XXXX" -> mime type and data
+    const [head, data] = image.split(",");
+    parts.push({ inlineData: { mimeType: head.slice(5).split(";")[0], data } });
+  }
+  const body = { contents: [{ parts }] };
 
   if (schema) {
     body.generationConfig = {
@@ -168,4 +174,4 @@ const suggestReply = (ticket) =>
       ticketText(ticket)
   );
 
-module.exports = { isConfigured, getModel, classify, decide, suggestReply, redact };
+module.exports = { generate, isConfigured, getModel, classify, decide, suggestReply, redact };

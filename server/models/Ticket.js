@@ -82,8 +82,15 @@ const ticketSchema = new mongoose.Schema(
       action: String,
       confidence: Number,
       reply: String,
+      suggestions: [String],
       sources: [{ _id: false, id: String, title: String }],
     },
+    // The live chat. Hidden from lists (select: false) because photos are large.
+    messages: {
+      select: false,
+      type: [{ _id: false, from: String, text: String, image: String, at: { type: Date, default: Date.now } }],
+    },
+
     // Everything that happened, by the AI, people or the system.
     activity: [
       {

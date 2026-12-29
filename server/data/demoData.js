@@ -2,30 +2,30 @@
 
 // name, source, category, priority, sentiment, status, daysAgo, subject, description, outcome
 const rows = [
-  ["Priya Sharma", "Amazon", "Return", "Medium", "Negative", "Open", 0, "Received a damaged product", "The mixer jar was cracked when I opened the box.", ""],
-  ["Rahul Verma", "Flipkart", "Refund", "High", "Negative", "Open", 0, "Refund not arrived after 7 days", "My refund has not arrived even after 7 days.", ""],
+  ["Priya Sharma", "Website", "Return", "Medium", "Negative", "Open", 0, "Received a damaged product", "The mixer jar was cracked when I opened the box.", ""],
+  ["Rahul Verma", "App", "Refund", "High", "Negative", "Open", 0, "Refund not arrived after 7 days", "My refund has not arrived even after 7 days.", ""],
   ["Neha Patil", "Walk-in", "Delivery", "Medium", "Negative", "In Progress", 1, "Wrong product delivered", "I ordered black headphones and received white ones.", "escalated"],
   ["Arjun Mehta", "Email", "Payment", "High", "Negative", "Open", 0, "Payment deducted twice", "Money was deducted twice for one order.", ""],
   ["Sneha Joshi", "Phone", "Account", "High", "Neutral", "Open", 1, "Cannot access my account", "The password reset link says it has expired.", ""],
-  ["Kabir Singh", "Amazon", "Delivery", "Low", "Neutral", "Closed", 2, "When will my order arrive?", "My order has shipped. When will it arrive?", "ai"],
-  ["Meera Nair", "Flipkart", "Return", "Low", "Neutral", "Closed", 3, "How do I return a kurta?", "I want to know the return window for clothing.", "ai"],
+  ["Anubhav Singh", "Website", "Delivery", "Low", "Neutral", "Closed", 2, "When will my order arrive?", "My order has shipped. When will it arrive?", "ai"],
+  ["Meera Nair", "App", "Return", "Low", "Neutral", "Closed", 3, "How do I return a kurta?", "I want to know the return window for clothing.", "ai"],
   ["Rohan Das", "Email", "Account", "Medium", "Neutral", "Closed", 4, "How to reset password", "Please tell me how to reset my password.", "ai"],
   ["Isha Patel", "Phone", "Technical", "High", "Negative", "In Progress", 2, "App crashes at checkout", "The app closes when I tap Pay Now.", "escalated"],
-  ["Vikram Joshi", "Amazon", "Payment", "Urgent", "Negative", "In Progress", 3, "Money debited, no order", "Amount left my bank but no order was created.", "escalated"],
+  ["Vikram Joshi", "Website", "Payment", "Urgent", "Negative", "In Progress", 3, "Money debited, no order", "Amount left my bank but no order was created.", "escalated"],
   ["Ananya Iyer", "Walk-in", "Return", "Medium", "Negative", "Closed", 6, "Blender stopped working", "The blender stopped working on the second day.", "human"],
-  ["Farhan Ali", "Other partner", "Refund", "Medium", "Negative", "Closed", 7, "Refund amount is short", "The refund is less than what I paid.", "human"],
-  ["Divya Menon", "Flipkart", "Delivery", "Low", "Positive", "Closed", 9, "Delivery timing question", "Great service. How long does delivery to Pune take?", "ai"],
+  ["Farhan Ali", "App", "Refund", "Medium", "Negative", "Closed", 7, "Refund amount is short", "The refund is less than what I paid.", "human"],
+  ["Divya Menon", "App", "Delivery", "Low", "Positive", "Closed", 9, "Delivery timing question", "Great service. How long does delivery to Pune take?", "ai"],
   ["Harsh Gupta", "Email", "Account", "High", "Negative", "Open", 5, "OTP not arriving", "I am not receiving the one-time password.", ""],
-  ["Pooja Verma", "Amazon", "Delivery", "Medium", "Negative", "In Progress", 11, "Tracking not updating", "Tracking has shown the same status for four days.", "escalated"],
+  ["Pooja Verma", "Website", "Delivery", "Medium", "Negative", "In Progress", 11, "Tracking not updating", "Tracking has shown the same status for four days.", "escalated"],
 ];
 
 const DAY = 86400000;
 
 const orders = [
-  ["AMZ-1001", "Priya Sharma", "Mixer grinder", 3499, "Delivered", 1, 1, "none"],
-  ["FK-2002", "Rahul Verma", "Running shoes", 2199, "Returned", 14, 1, "initiated", 9],
+  ["ORD-1001", "Priya Sharma", "Mixer grinder", 3499, "Delivered", 1, 1, "none"],
+  ["ORD-2002", "Rahul Verma", "Running shoes", 2199, "Returned", 14, 1, "initiated", 9],
   ["EM-4004", "Arjun Mehta", "Smart watch", 4999, "Delivered", 3, 2, "none"],
-  ["AMZ-6006", "Kabir Singh", "Desk lamp", 899, "Shipped", 0, 1, "none"],
+  ["ORD-6006", "Anubhav Singh", "Desk lamp", 899, "Shipped", 0, 1, "none"],
 ];
 
 const emailOf = (name) => `${name.toLowerCase().replace(/\s+/g, ".")}@example.com`;
