@@ -118,4 +118,4 @@ const runAgent = async (id) => {
   }
 };
 
-module.exports = { runAgent, canRun, mustEscalate, rejectReason };
+module.exports = { CLAIMS_ACTION, runAgent, canRun, mustEscalate, rejectReason };

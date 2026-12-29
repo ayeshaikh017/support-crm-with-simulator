@@ -108,7 +108,7 @@ describe("agent run", () => {
 
 describe("partner webhook", () => {
   const body = {
-    platform: "Amazon", external_id: "A-1", customer_name: "A",
+    platform: "Website", external_id: "A-1", customer_name: "A",
     customer_email: "a@example.com", subject: "S", description: "D",
   };
   const send = (secret, payload = body) =>
@@ -134,7 +134,7 @@ describe("partner webhook", () => {
     expect((await send("hook-secret")).status).toBe(201);
     expect((await send("hook-secret")).body).toEqual({ ticket_id: "TKT-1", duplicate: true });
     expect(Ticket.create).toHaveBeenCalledTimes(1);
-    expect(Ticket.create.mock.calls[0][0].source).toBe("Amazon");
+    expect(Ticket.create.mock.calls[0][0].source).toBe("Website");
   });
 });
 

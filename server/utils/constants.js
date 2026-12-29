@@ -2,7 +2,7 @@ const STATUSES = ["Open", "In Progress", "Closed"];
 const CATEGORIES = ["Payment", "Delivery", "Refund", "Account", "Technical", "Other"];
 const PRIORITIES = ["Low", "Medium", "High", "Urgent"];
 const SENTIMENTS = ["Positive", "Neutral", "Negative"];
-const PARTNERS = ["Amazon", "Flipkart", "Other partner"];
+const PARTNERS = ["Website", "App"];
 const SOURCES = [...PARTNERS, "Walk-in", "Email", "Phone"];
 // Who the complaint is waiting on.
 const HANDLING = ["new", "awaiting_customer", "escalated", "human", "resolved"];

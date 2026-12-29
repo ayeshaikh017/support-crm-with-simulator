@@ -1,37 +1,37 @@
-import { Routes, Route, Navigate } from "react-router-dom";
-import Layout from "./components/Layout";
+import { NavLink, Outlet, Route, Routes, Navigate } from "react-router-dom";
 import ProtectedRoute from "./components/ProtectedRoute";
-import Login from "./pages/Login";
+import Home from "./pages/Home";
+import CustomerChat from "./pages/CustomerChat";
 import Dashboard from "./pages/Dashboard";
-import TicketList from "./pages/TicketList";
-import CreateTicket from "./pages/CreateTicket";
-import TicketDetail from "./pages/TicketDetail";
-import Customers from "./pages/Customers";
-import Analytics from "./pages/Analytics";
-import AiInsights from "./pages/AiInsights";
-import Agents from "./pages/Agents";
-import KnowledgeBase from "./pages/KnowledgeBase";
-import Settings from "./pages/Settings";
-import CustomerSimulator from "./pages/CustomerSimulator";
+import { useAuth } from "./auth/authContext";
+import "./app.css";
+
+// Only two tabs: the customer's chat and the support dashboard.
+function Shell() {
+  const { logout } = useAuth();
+  return (
+    <>
+      <header className="nav-bar">
+        <strong>Support CRM</strong>
+        <nav>
+          <NavLink to="/" end>Customer simulator</NavLink>
+          <NavLink to="/dashboard">Dashboard</NavLink>
+        </nav>
+        <button type="button" className="btn btn-sm btn-outline-primary" onClick={logout}>Exit</button>
+      </header>
+      <main className="container py-4"><Outlet /></main>
+    </>
+  );
+}
 
 function App() {
   return (
     <Routes>
-      <Route path="/login" element={<Login />} />
-
+      <Route path="/login" element={<Home />} />
       <Route element={<ProtectedRoute />}>
-        <Route path="/customer-simulator" element={<CustomerSimulator />} />
-        <Route element={<Layout />}>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/tickets" element={<TicketList />} />
-          <Route path="/create-ticket" element={<CreateTicket />} />
-          <Route path="/tickets/:ticketId" element={<TicketDetail />} />
-          <Route path="/customers" element={<Customers />} />
-          <Route path="/analytics" element={<Analytics />} />
-          <Route path="/ai-insights" element={<AiInsights />} />
-          <Route path="/agents" element={<Agents />} />
-          <Route path="/knowledge-base" element={<KnowledgeBase />} />
-          <Route path="/settings" element={<Settings />} />
+        <Route element={<Shell />}>
+          <Route path="/" element={<CustomerChat />} />
+          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Route>

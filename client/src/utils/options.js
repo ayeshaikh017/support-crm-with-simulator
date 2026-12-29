@@ -16,7 +16,7 @@ export const formatDuration = (ms) => {
 
 export const errorMessage = (error, fallback) => error.response?.data?.message || fallback;
 
-export const PARTNERS = ["Amazon", "Flipkart", "Other partner"];
+export const PARTNERS = ["Website", "App"];
 export const SOURCES = [...PARTNERS, "Walk-in", "Email", "Phone"];
 
 // Who the complaint is waiting on.

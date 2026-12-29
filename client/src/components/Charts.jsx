@@ -75,13 +75,14 @@ export function Donut({ values }) {
   );
 }
 
-export function Bars({ items }) {
+export function Bars({ items, onSelect }) {
   const max = Math.max(1, ...items.map(([, value]) => value));
 
   return items.map(([label, value]) => (
-    <div key={label} className="mb-3">
+    <button key={label} type="button" className="bar-btn mb-3" onClick={() => onSelect?.(label)}
+      disabled={label === "Not set" || label === "Uncategorised"}>
       <div className="d-flex justify-content-between small mb-1"><span>{label}</span><strong>{value}</strong></div>
       <div className="bar-track"><div className="bar-fill" style={{ width: `${(value / max) * 100}%` }} /></div>
-    </div>
+    </button>
   ));
 }

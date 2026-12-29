@@ -7,7 +7,7 @@ const statsRoutes = require("./routes/stats");
 const peopleRoutes = require("./routes/people");
 const knowledgeRoutes = require("./routes/knowledge");
 const integrationRoutes = require("./routes/integrations");
-const simulatorRoutes = require("./routes/simulator");
+const chatRoutes = require("./routes/chat");
 const { notFound, errorHandler } = require("./middleware/errorHandler");
 const { getAllowedOrigins } = require("./config/env");
 
@@ -21,7 +21,7 @@ const createApp = () => {
   }
 
   app.use(cors({ origin: getAllowedOrigins() }));
-  app.use(express.json());
+  app.use(express.json({ limit: "1mb" })); // room for one compressed photo
 
   app.get("/api/health", (req, res) => {
     res.json({ ok: true });
@@ -41,7 +41,7 @@ const createApp = () => {
   app.use("/api/auth", createAuthRouter());
   // First, because the webhook uses a secret instead of a login.
   app.use("/api", integrationRoutes);
-  app.use("/api", simulatorRoutes);
+  app.use("/api", chatRoutes);
   app.use("/api", ticketRoutes);
   app.use("/api", statsRoutes);
   app.use("/api", peopleRoutes);
